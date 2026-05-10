@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cd7pku7wf1fd1"]
+
+[ext_resource type="Texture2D" uid="uid://brkxafb420cpf" path="res://PLAYER/Art/player_placeholder.png" id="1_di5ul"]
+[ext_resource type="Script" uid="uid://dilvn1p2ejqvw" path="res://PLAYER/Scenes/player.gd" id="1_es1ne"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_es1ne"]
+height = 32.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1447259244]
+scale = Vector2(1.5, 1.5)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_es1ne")
+
+[node name="PlayerSprite" type="Sprite2D" parent="." unique_id=1728065754]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("1_di5ul")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=983253138]
+position = Vector2(0, -0.6666666)
+shape = SubResource("CapsuleShape2D_es1ne")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1075629495]
+zoom = Vector2(3.17, 3.17)
+position_smoothing_enabled = true
+
+[node name="slidetimer" type="Timer" parent="." unique_id=752481298]
+one_shot = true
+
+[node name="climbtriger" type="RayCast2D" parent="." unique_id=1609609428]
+position = Vector2(1.3333334, -6.666667)
+rotation = -1.5707964
+target_position = Vector2(-6.7024126e-07, 15.333334)
+
+[node name="aboveclear" type="RayCast2D" parent="." unique_id=1264507791]
+position = Vector2(9.536743e-07, -22)
+rotation = -1.5707964
+target_position = Vector2(-1.9073486e-06, 26.666668)
